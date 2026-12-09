@@ -1665,71 +1665,59 @@ td:nth-child(2){
     </div>
   </div>
 
-  <nav class="site-nav" aria-label="Site navigation">
-    <div class="site-nav-inner">
-      <a href="https://acag.punjab.gov.pk/Layouts/Registration.aspx?LoanCategoryID=0" class="active" aria-current="page"><span class="nav-dot"></span>ACAG Registration</a>
-      <a href="https://acag.punjab.gov.pk/Layouts/LoanCategory.aspx">ACMC Registration</a>
-      <a href="https://pmybls-black.vercel.app" class="link-wrap">
-  PM Youth List
-  <span class="new-badge">New List</span>
-</a>
-
-<style>
-  .link-wrap {
-    position: relative;
-    display: inline-block;
-    padding-right: 38px;
-  }
-  .new-badge {
-    position: absolute;
-    top: -8px;
-    right: 0;
-    background: red;
-    color: #fff;
-    font-size: 10px;
-    font-weight: bold;
-    padding: 1px 5px;
-    border-radius: 8px;
-    animation: pulse 1.2s infinite;
-  }
-  @keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.35; }
-  }
-</style>
-      <a href="https://live-owndata.vercel.app/">ACAG List</a>
-      <a href="https://acmc-five.vercel.app/">ACMC List</a>
-      <a href="https://liveowndata.vercel.app" class="link-wrap">
-  ACAG/ACMC/ACAG-BOP List
-  <span class="new-badge">Update</span>
-</a>
-
-<style>
-  .link-wrap {
-    position: relative;
-    display: inline-block;
-    padding-right: 38px;
-  }
-  .new-badge {
-    position: absolute;
-    top: -8px;
-    right: 0;
-    background: red;
-    color: #fff;
-    font-size: 10px;
-    font-weight: bold;
-    padding: 1px 5px;
-    border-radius: 8px;
-    animation: pulse 1.2s infinite;
-  }
-  @keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.35; }
-  }
-</style>
+   <nav class="site-nav" aria-label="Site navigation">
+    <div class="nav-dd" id="navDd">
+      <button type="button" class="nav-dd-btn" id="navDdBtn" aria-haspopup="true" aria-expanded="false">
+        <span class="nav-dot"></span>Menu / Links <span class="nav-caret">▾</span>
+      </button>
+      <div class="nav-dd-menu" id="navDdMenu" role="menu">
+        <a role="menuitem" href="https://acag.punjab.gov.pk/Layouts/Registration.aspx?LoanCategoryID=0">ACAG Registration</a>
+        <a role="menuitem" href="https://acag.punjab.gov.pk/Layouts/LoanCategory.aspx">ACMC Registration</a>
+        <a role="menuitem" href="https://pmybls-black.vercel.app">PM Youth List <span class="nd-badge">New List</span></a>
+        <a role="menuitem" href="https://live-owndata.vercel.app/">ACAG List</a>
+        <a role="menuitem" href="https://acmc-five.vercel.app/">ACMC List</a>
+        <a role="menuitem" href="https://allowed-gules.vercel.app/">Allowed/Not Allowed Qarz-e-Hassan</a>
+        <a role="menuitem" href="https://liveowndata.vercel.app">ACAG/ACMC/ACAG-BOP List <span class="nd-badge">Update</span></a>
+      </div>
     </div>
   </nav>
-
+  <style>
+    .nav-dd{position:relative;display:inline-block;}
+    .nav-dd-btn{
+      display:inline-flex;align-items:center;gap:10px;cursor:pointer;
+      padding:12px 26px;border-radius:100px;font-weight:700;font-size:0.95rem;color:#fff;
+      background:linear-gradient(135deg,var(--navy),var(--navy-light));
+      border:1px solid rgba(255,255,255,0.25);
+      box-shadow:0 4px 18px rgba(10,132,255,0.6);font-family:inherit;
+    }
+    .nav-dd-btn .nav-dot{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:0.8;}
+    .nav-caret{transition:transform .25s;}
+    .nav-dd.open .nav-caret{transform:rotate(180deg);}
+    .nav-dd-menu{
+      display:none;position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);
+      min-width:270px;max-width:92vw;z-index:1000;padding:8px;
+      background:rgba(10,20,45,0.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+      border:1px solid rgba(255,255,255,0.25);border-radius:18px;
+      box-shadow:0 12px 32px rgba(0,0,0,0.45);
+    }
+    .nav-dd.open .nav-dd-menu{display:block;}
+    .nav-dd-menu a{
+      display:flex;align-items:center;justify-content:space-between;gap:10px;
+      padding:11px 16px;border-radius:12px;color:#fff;text-decoration:none;
+      font-weight:600;font-size:0.9rem;
+    }
+    .nav-dd-menu a:hover{background:rgba(255,255,255,0.18);}
+    .nd-badge{background:red;color:#fff;font-size:10px;font-weight:bold;padding:1px 6px;border-radius:8px;animation:ndPulse 1.2s infinite;white-space:nowrap;}
+    @keyframes ndPulse{0%,100%{opacity:1;}50%{opacity:.35;}}
+  </style>
+  <script>
+    (function(){
+      var dd=document.getElementById('navDd'),btn=document.getElementById('navDdBtn');
+      btn.addEventListener('click',function(e){e.stopPropagation();var o=dd.classList.toggle('open');btn.setAttribute('aria-expanded',o);});
+      document.addEventListener('click',function(e){if(!dd.contains(e.target)){dd.classList.remove('open');btn.setAttribute('aria-expanded','false');}});
+      document.addEventListener('keydown',function(e){if(e.key==='Escape'){dd.classList.remove('open');btn.setAttribute('aria-expanded','false');}});
+    })();
+  </script>
   <div class="header">
     <div class="logo">🔍</div>
     <h1> ACAG/ACMC/ACAG-BOP Member Search</h1>
